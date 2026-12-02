@@ -1,0 +1,26 @@
+﻿<Window x:Class="CheckboxForm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запись в кружок" Height="460" Width="460"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24" Width="380">
+        <TextBlock Text="Запись на кружок" FontSize="22" Margin="0,0,0,12"/>
+
+        <DockPanel Margin="0,4">
+            <TextBlock Text="Имя" Width="120" VerticalAlignment="Center"/>
+            <TextBox Name="NameBox" Height="28"/>
+        </DockPanel>
+
+        <TextBlock Text="Направления" Margin="0,16,0,6" FontSize="16"/>
+        <CheckBox Name="ProgrammingBox" Content="Программирование" Margin="0,4"/>
+        <CheckBox Name="MathBox" Content="Математика" Margin="0,4"/>
+        <CheckBox Name="DesignBox" Content="Дизайн" Margin="0,4"/>
+        <CheckBox Name="RoboticsBox" Content="Робототехника" Margin="0,4"/>
+
+        <CheckBox Name="AgreementBox" Margin="0,18,0,8"
+                  Content="Согласен на обработку данных и правила кружка"/>
+
+        <Button Content="Отправить" Height="34" Click="Submit_Click"/>
+        <TextBlock Name="ResultText" Margin="0,12,0,0" TextWrapping="Wrap" FontSize="14"/>
+    </StackPanel>
+</Window>

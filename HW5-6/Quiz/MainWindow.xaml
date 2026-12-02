@@ -1,0 +1,48 @@
+﻿<Window x:Class="Quiz.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Викторина по C#" Height="640" Width="560"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Button Content="Проверить" Height="34" Click="Check_Click"/>
+            <TextBlock Name="Result" Margin="0,10,0,0" FontSize="18" Text="Очки: 0"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="1. Чему равно 7 / 2 при целочисленном делении?" FontWeight="Bold"/>
+                <RadioButton GroupName="Q1" Content="3.5"/>
+                <RadioButton Name="Q1Correct" GroupName="Q1" Content="3"/>
+                <RadioButton GroupName="Q1" Content="4"/>
+
+                <TextBlock Margin="0,14,0,0" FontWeight="Bold" Text="2. Какой тип хранит текст?"/>
+                <RadioButton GroupName="Q2" Content="int"/>
+                <RadioButton Name="Q2Correct" GroupName="Q2" Content="string"/>
+                <RadioButton GroupName="Q2" Content="bool"/>
+
+                <TextBlock Margin="0,14,0,0" FontWeight="Bold" Text="3. Зачем в калькуляторе StringBuilder?"/>
+                <RadioButton GroupName="Q3" Content="Чтобы хранить только числа"/>
+                <RadioButton Name="Q3Correct" GroupName="Q3" Content="Чтобы собирать строку без лишних копий"/>
+                <RadioButton GroupName="Q3" Content="Чтобы рисовать кнопки"/>
+
+                <TextBlock Margin="0,14,0,0" FontWeight="Bold" Text="4. Какая коллекция сама сообщает интерфейсу об изменениях?"/>
+                <RadioButton GroupName="Q4" Content="List&lt;T&gt;"/>
+                <RadioButton Name="Q4Correct" GroupName="Q4" Content="ObservableCollection&lt;T&gt;"/>
+                <RadioButton GroupName="Q4" Content="массив"/>
+
+                <TextBlock Margin="0,14,0,0" FontWeight="Bold" Text="5. Какие из этих типов числовые?"/>
+                <CheckBox Name="Q5Int" Content="int"/>
+                <CheckBox Name="Q5String" Content="string"/>
+                <CheckBox Name="Q5Double" Content="double"/>
+                <CheckBox Name="Q5Bool" Content="bool"/>
+
+                <TextBlock Margin="0,14,0,0" FontWeight="Bold" Text="6. Какие операторы считает калькулятор из занятия?"/>
+                <CheckBox Name="Q6Plus" Content="+"/>
+                <CheckBox Name="Q6Minus" Content="-"/>
+                <CheckBox Name="Q6Percent" Content="%"/>
+                <CheckBox Name="Q6Mul" Content="*"/>
+                <CheckBox Name="Q6Div" Content="/"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

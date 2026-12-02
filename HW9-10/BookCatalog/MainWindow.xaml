@@ -1,0 +1,56 @@
+﻿<Window x:Class="BookCatalog.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Каталог книг" Height="560" Width="760"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,8">
+            <TextBlock Text="Поиск" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox Name="SearchBox" Height="28" TextChanged="SearchBox_TextChanged"/>
+        </DockPanel>
+
+        <ListBox Name="BooksList" Grid.Row="1" SelectionChanged="BooksList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="4">
+                        <Button DockPanel.Dock="Right" Content="Удалить" Margin="12,0,0,0"
+                                Click="Delete_Click" CommandParameter="{Binding}"/>
+                        <StackPanel>
+                            <TextBlock FontSize="16" Text="{Binding Title}"/>
+                            <TextBlock Text="{Binding Author}"/>
+                            <TextBlock>
+                                <Run Text="{Binding Genre, Mode=OneWay}"/>
+                                <Run Text=", "/>
+                                <Run Text="{Binding Year, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Name="TitleBox" Grid.Column="0" Height="28" Margin="0,0,8,0" ToolTip="Название"/>
+            <TextBox Name="AuthorBox" Grid.Column="1" Height="28" Margin="0,0,8,0" ToolTip="Автор"/>
+            <TextBox Name="GenreBox" Grid.Column="2" Height="28" Margin="0,0,8,0" ToolTip="Жанр"/>
+            <TextBox Name="YearBox" Grid.Column="3" Height="28" Margin="0,0,8,0" ToolTip="Год"/>
+            <StackPanel Grid.Column="4" Orientation="Horizontal">
+                <Button Content="Добавить" Width="100" Margin="0,0,8,0" Click="Add_Click"/>
+                <Button Content="Сохранить" Width="100" Click="Save_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

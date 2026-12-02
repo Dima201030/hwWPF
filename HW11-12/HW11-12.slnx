@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Pets/Pets.csproj" />
+  <Project Path="Products/Products.csproj" />
+</Solution>

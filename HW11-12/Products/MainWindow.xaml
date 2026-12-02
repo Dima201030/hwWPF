@@ -1,0 +1,68 @@
+﻿<Window x:Class="Products.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Products"
+        Title="Товары" Height="640" Width="920"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <local:ImageUrlConverter x:Key="ImageUrlConverter"/>
+    </Window.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Поиск" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox Name="SearchBox" Width="360" Height="28" TextChanged="SearchBox_TextChanged"/>
+            <ComboBox Name="CategoryFilter" Width="180" Height="28" Margin="8,0,0,0"
+                      SelectionChanged="CategoryFilter_SelectionChanged"/>
+        </StackPanel>
+
+        <ListBox Name="ProductList" Grid.Row="1" SelectionChanged="ProductList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <Image Width="72" Height="72" Stretch="UniformToFill"
+                               Source="{Binding ImageUrl, Converter={StaticResource ImageUrlConverter}}"/>
+                        <StackPanel Margin="10,0,0,0" Width="360">
+                            <TextBlock FontSize="16" Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/>
+                            <TextBlock Text="{Binding Category}"/>
+                        </StackPanel>
+                        <Button Content="Удалить" VerticalAlignment="Center" Margin="12,0,0,0"
+                                Click="Delete_Click" CommandParameter="{Binding}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+            <StackPanel Width="400" Margin="0,0,24,0">
+                <TextBlock Text="Новый товар" FontWeight="Bold" Margin="0,0,0,6"/>
+                <TextBox Name="AddName" Height="26" Margin="0,2" ToolTip="Название"/>
+                <TextBox Name="AddDescription" Height="26" Margin="0,2" ToolTip="Описание"/>
+                <TextBox Name="AddPrice" Height="26" Margin="0,2" ToolTip="Цена"/>
+                <TextBox Name="AddImage" Height="26" Margin="0,2" ToolTip="URL фотографии"/>
+                <ComboBox Name="AddCategory" Height="26" Margin="0,2"/>
+                <Button Content="Добавить" Height="30" Margin="0,6,0,0" Click="Add_Click"/>
+            </StackPanel>
+
+            <StackPanel Name="EditPanel" Width="400" Visibility="Collapsed">
+                <TextBlock Text="Редактирование" FontWeight="Bold" Margin="0,0,0,6"/>
+                <TextBox Name="EditName" Height="26" Margin="0,2"/>
+                <TextBox Name="EditDescription" Height="26" Margin="0,2"/>
+                <TextBox Name="EditPrice" Height="26" Margin="0,2"/>
+                <TextBox Name="EditImage" Height="26" Margin="0,2" ToolTip="URL фотографии"/>
+                <ComboBox Name="EditCategory" Height="26" Margin="0,2"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <Button Content="Сохранить" Width="120" Margin="0,0,8,0" Click="Save_Click"/>
+                    <Button Content="Скрыть" Width="120" Click="HideEdit_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
